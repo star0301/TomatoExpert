@@ -53,23 +53,28 @@
     <!-- Navigation -->
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
+            <div class="flex justify-between items-center h-16">
+                <!-- 로고 영역: 모바일에서는 TOMATO만 보이도록 처리 -->
                 <div class="flex items-center">
-                    <!-- 텍스트 로고로 원복 -->
                     <span class="text-2xl font-bold tomato-text">TOMATO</span>
-                    <span class="text-gray-600 text-sm font-normal ml-2">Partner Certification</span>
+                    <span class="hidden sm:inline text-gray-600 text-sm font-normal ml-2">Partner Certification</span>
                 </div>
-                <div class="hidden md:flex items-center space-x-4 lg:space-x-6">
-                    <button onclick="scrollToSection('intro')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">제도개요</button>
-                    <button onclick="scrollToSection('benefits')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">혜택</button>
-                    <button onclick="scrollToSection('process')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">취득절차</button>
-                    <button onclick="scrollToSection('maintenance')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">유지관리</button>
+                
+                <!-- 우측 메뉴 및 액션 버튼 -->
+                <div class="flex items-center">
+                    <!-- 데스크탑 전용 메뉴 링크 -->
+                    <div class="hidden lg:flex items-center space-x-4 lg:space-x-6 mr-4 lg:mr-6">
+                        <button onclick="scrollToSection('intro')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">제도개요</button>
+                        <button onclick="scrollToSection('benefits')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">혜택</button>
+                        <button onclick="scrollToSection('process')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">취득절차</button>
+                        <button onclick="scrollToSection('maintenance')" class="text-gray-600 hover:text-red-600 px-2 py-2 text-sm font-medium transition">유지관리</button>
+                    </div>
                     
-                    <div class="flex items-center space-x-2 border-l pl-4 border-gray-100">
-                        <a href="https://forms.gle/q8ufzxYabUfWu2wy6" target="_blank" class="bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 px-3 py-2 rounded-lg text-[11px] lg:text-xs font-bold transition whitespace-nowrap">교육 워크샵 신청</a>
-                        <a href="https://forms.gle/JCaFK896N6pujHkf8" target="_blank" class="bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 px-3 py-2 rounded-lg text-[11px] lg:text-xs font-bold transition whitespace-nowrap">온라인 시험 신청</a>
+                    <!-- 모바일에서도 항상 보이는 핵심 액션 버튼 -->
+                    <div class="flex items-center space-x-2 border-l-0 lg:border-l lg:pl-6 border-gray-200">
+                        <a href="https://forms.gle/q8ufzxYabUfWu2wy6" target="_blank" class="bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 px-3 py-1.5 sm:py-2 rounded-lg text-xs font-bold transition whitespace-nowrap">워크샵 신청</a>
                         <!-- 증빙 제출하기 링크 업데이트 -->
-                        <a href="https://forms.gle/eDd1rbtBxhKBvas86" target="_blank" class="bg-gray-800 text-white px-3 py-2 rounded-lg text-[11px] lg:text-xs font-bold hover:bg-black transition shadow-sm whitespace-nowrap">증빙 제출하기</a>
+                        <a href="https://forms.gle/eDd1rbtBxhKBvas86" target="_blank" class="bg-gray-800 text-white px-3 py-1.5 sm:py-2 rounded-lg text-xs font-bold hover:bg-black transition shadow-sm whitespace-nowrap">증빙 제출</a>
                     </div>
                 </div>
             </div>
@@ -137,8 +142,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <!-- Cards -->
             <div class="space-y-6">
-                <!-- Pro Card -->
-                <div class="bg-white rounded-xl p-6 card-shadow border-l-4 border-gray-400 hover:border-red-500 transition cursor-pointer" onclick="highlightChart(0)">
+                <!-- Pro Card: 기존 스타일 유지 -->
+                <div class="bg-white rounded-xl p-6 card-shadow border-l-4 border-gray-400 hover:border-gray-500 transition cursor-pointer relative" onclick="highlightChart(0)">
                     <div class="flex justify-between items-start">
                         <div>
                             <h3 class="text-xl font-bold text-gray-800">Pro (전문가)</h3>
@@ -155,8 +160,8 @@
                     </div>
                 </div>
 
-                <!-- Master Card -->
-                <div class="bg-white rounded-xl p-6 card-shadow border-l-4 tomato-border transform scale-105 shadow-lg relative cursor-pointer" onclick="highlightChart(1)">
+                <!-- Master Card: Pro와 동일한 레이아웃 형태 및 크기로 통일 -->
+                <div class="bg-white rounded-xl p-6 card-shadow border-l-4 border-red-500 hover:border-red-600 transition cursor-pointer relative" onclick="highlightChart(1)">
                     <div class="flex justify-between items-start">
                         <div>
                             <h3 class="text-xl font-bold text-red-700">Master (마스터)</h3>
@@ -173,7 +178,7 @@
                     </div>
                 </div>
 
-                 <!-- Grand Master Card -->
+                 <!-- Grand Master Card: 유일하게 돋보이는 디자인 적용 -->
                  <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-xl p-6 card-shadow border border-yellow-200 cursor-pointer" onclick="highlightChart(2)">
                     <div class="flex justify-between items-start">
                         <div>
@@ -223,8 +228,8 @@
                         <div class="w-full bg-gray-100 rounded-lg p-3 text-xs text-left">
                             <p><strong>합격기준:</strong> 각 70점 이상</p>
                             <p class="mt-2 text-gray-800 font-bold">정기시험 일정</p>
-                            <p class="mt-1 text-gray-400">오프라인: 매월 마지막주 화~수요일</p>
-                            <p class="text-gray-400">온라인: 매월 2주차 금요일</p>
+                            <!-- 온라인 시험 일정 삭제 -->
+                            <p class="mt-1 text-gray-400 break-keep">오프라인: 매월 마지막주 화~수요일</p>
                         </div>
                     </div>
                     <!-- Step 2 -->
@@ -274,20 +279,13 @@
                 <div class="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-full -mr-16 -mt-16 opacity-50"></div>
                 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-                    <!-- Left: 신청 버튼 구역 -->
+                    <!-- Left: 신청 버튼 구역 (온라인 시험 제거) -->
                     <div class="relative z-10 lg:col-span-5">
                         <h3 class="text-2xl font-bold text-gray-800 mb-6">시험 신청 센터</h3>
                         <div class="space-y-6">
                             <a href="https://forms.gle/q8ufzxYabUfWu2wy6" target="_blank" class="group block">
-                                <div class="flex items-center justify-between w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-100 px-6 xl:px-8 py-4 rounded-xl font-bold text-base xl:text-lg shadow-sm transition cursor-pointer">
+                                <div class="flex items-center justify-between w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-100 px-6 xl:px-8 py-6 rounded-xl font-bold text-base xl:text-lg shadow-sm transition cursor-pointer">
                                     <span class="break-keep">교육 워크샵 신청하기(1박2일)</span>
-                                    <span class="text-sm bg-red-600 text-white px-3 py-1 rounded-full shadow-sm group-hover:bg-red-700 transition flex-shrink-0 ml-2">신청</span>
-                                </div>
-                            </a>
-                            
-                            <a href="https://forms.gle/JCaFK896N6pujHkf8" target="_blank" class="group block">
-                                <div class="flex items-center justify-between w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-100 px-6 xl:px-8 py-4 rounded-xl font-bold text-base xl:text-lg shadow-sm transition cursor-pointer">
-                                    <span class="break-keep">온라인 시험 신청하기</span>
                                     <span class="text-sm bg-red-600 text-white px-3 py-1 rounded-full shadow-sm group-hover:bg-red-700 transition flex-shrink-0 ml-2">신청</span>
                                 </div>
                             </a>
@@ -298,7 +296,7 @@
                         </p>
                     </div>
 
-                    <!-- Right: 오프라인 지역 타임라인 -->
+                    <!-- Right: 오프라인 지역 타임라인 (7월/8월 업데이트 반영) -->
                     <div class="relative z-10 bg-gray-50/50 rounded-xl p-6 border border-gray-100 lg:col-span-7">
                         <h3 class="text-xl font-bold text-gray-800 mb-8 flex items-center">
                             <span class="w-8 h-8 tomato-bg text-white rounded-lg flex items-center justify-center mr-3 text-sm">📍</span>
@@ -371,7 +369,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- 6월 (과거 상태로 변경) -->
+                                    <!-- 6월 -->
                                     <div class="flex md:flex-col items-center text-left md:text-center group flex-1 px-1">
                                         <div class="w-12 h-12 rounded-full bg-white border-4 border-red-500 flex items-center justify-center z-10 shadow-sm group-hover:scale-110 transition">
                                             <span class="text-red-600 font-bold text-xs uppercase">JUN</span>
@@ -390,27 +388,27 @@
                                 <div class="hidden md:block absolute left-[8%] right-[8%] top-6 h-[2px] bg-gray-200 -z-10"></div>
                                 
                                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-8 md:space-y-0">
-                                    <!-- 7월 (현재 집중 타겟 하이라이트) -->
+                                    <!-- 7월 (완료 상태로 변경) -->
+                                    <div class="flex md:flex-col items-center text-left md:text-center group flex-1 px-1">
+                                        <div class="w-12 h-12 rounded-full bg-white border-4 border-red-500 flex items-center justify-center z-10 shadow-sm group-hover:scale-110 transition">
+                                            <span class="text-red-600 font-bold text-xs uppercase">JUL</span>
+                                        </div>
+                                        <div class="ml-4 md:ml-0 md:mt-4 whitespace-nowrap">
+                                            <p class="text-sm font-bold text-gray-800">2026년 7월</p>
+                                            <p class="text-xs text-gray-500 mt-1">경기도 화성</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 8월 (현재 집중 타겟 하이라이트) -->
                                     <div class="flex md:flex-col items-center text-left md:text-center group flex-1 px-1">
                                         <div class="w-12 h-12 rounded-full bg-red-600 border-4 border-white flex items-center justify-center z-10 shadow-lg group-hover:scale-110 transition relative">
-                                            <span class="text-white font-bold text-xs uppercase">JUL</span>
+                                            <span class="text-white font-bold text-xs uppercase">AUG</span>
                                             <!-- 물결(Ping) 애니메이션 -->
                                             <span class="absolute inset-0 rounded-full border-2 border-red-500 animate-ping opacity-30"></span>
                                         </div>
                                         <div class="ml-4 md:ml-0 md:mt-4 whitespace-nowrap">
-                                            <p class="text-sm font-bold text-red-600">2026년 7월</p>
+                                            <p class="text-sm font-bold text-red-600">2026년 8월</p>
                                             <p class="text-xs text-red-500 font-bold mt-1">경기도 화성</p>
-                                        </div>
-                                    </div>
-
-                                    <!-- 8월 -->
-                                    <div class="flex md:flex-col items-center text-left md:text-center group flex-1 px-1 opacity-50">
-                                        <div class="w-12 h-12 rounded-full bg-gray-50 border-4 border-gray-200 flex items-center justify-center z-10 shadow-sm">
-                                            <span class="text-gray-400 font-bold text-xs uppercase">AUG</span>
-                                        </div>
-                                        <div class="ml-4 md:ml-0 md:mt-4 whitespace-nowrap">
-                                            <p class="text-sm font-bold text-gray-400">2026년 8월</p>
-                                            <p class="text-xs text-gray-400 mt-1">일정 준비중</p>
                                         </div>
                                     </div>
 
@@ -507,7 +505,6 @@
                     </div>
                     <div>
                         <h4 class="font-bold text-gray-800 mb-2">주요 과제</h4>
-                        <!-- 개편된 실기시험 항목 -->
                         <div class="space-y-4">
                             <div>
                                 <p class="text-sm font-bold text-gray-800 mb-1 flex items-center">
@@ -593,7 +590,6 @@
                             <span class="text-red-600 font-bold">마감: 매월 20일 자정까지</span>
                         </li>
                     </ul>
-                    <!-- 증빙 제출하기 링크 업데이트 -->
                     <a href="https://forms.gle/eDd1rbtBxhKBvas86" target="_blank" class="block w-full text-center bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-gray-800 transition break-keep">
                         지금 바로 증빙 제출하기 (Google Forms)
                     </a>
